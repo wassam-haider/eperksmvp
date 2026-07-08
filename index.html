@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EPERKS | Handmade Flowers & Event Décor - Live Demo</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Playfair Display for Heading, Jost for Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: '#FFF7F2',
+            foreground: '#2F2A2C',
+            card: '#FCE7EF',
+            'card-foreground': '#2F2A2C',
+            primary: '#BE185D',
+            'primary-foreground': '#FFFFFF',
+            secondary: '#EC4899',
+            'secondary-foreground': '#FFFFFF',
+            muted: '#FBF1F5',
+            'muted-foreground': '#7A6A70',
+            accent: '#7C3AED',
+            'accent-foreground': '#FFFFFF',
+            border: '#F7E3EB',
+            input: '#F7E3EB',
+            ring: '#BE185D'
+          },
+          fontFamily: {
+            heading: ['"Playfair Display"', 'serif'],
+            sans: ['"Jost"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F7E3EB;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #BE185D;
+    }
+
+    /* Standard Button Styles matching globals.css */
+    .btn-primary {
+      background-color: #7C3AED;
+      color: #FFFFFF;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #BE185D;
+      border: 2px solid #BE185D;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .btn-secondary:hover {
+      background-color: #BE185D;
+      color: #FFFFFF;
+    }
+
+    .glass-card {
+      background-color: rgba(255, 247, 242, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(247, 227, 235, 0.5);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      transition: all 0.3s;
+    }
+    .glass-card:hover {
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+      transform: translateY(-2px);
+    }
+
+    /* Page Container transitions */
+    .page-container {
+      display: none;
+    }
+    .page-container.active {
+      display: block;
+    }
+
+    .admin-subpage-container {
+      display: none;
+    }
+    .admin-subpage-container.active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="bg-background text-foreground font-sans min-h-full flex flex-col antialiased">
+
+  <!-- ================= PUBLIC LAYOUT WRAPPER ================= -->
+  <div id="public-layout" class="flex flex-col min-h-screen">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md border-b border-border">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <!-- Logo -->
+        <a href="#/" class="flex items-center gap-2 cursor-pointer">
+          <span class="font-heading text-2xl font-bold tracking-tight text-primary">
+            EPERKS
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Main navigation">
+          <a href="#/" class="nav-link text-sm font-medium text-foreground/80 hover:text-primary transition-colors duration-200 cursor-pointer">
+            Home
+          </a>
+          <a href="#/shop" class="nav-link text-sm font-medium text-foreground/80 hover:text-primary transition-colors duration-200 cursor-pointer">
+            Shop
+          </a>
+          <a href="#/shop?category=wedding-flowers" class="nav-link text-sm font-medium text-foreground/80 hover:text-primary transition-colors duration-200 cursor-pointer">
+            Wedding & Nikah
+          </a>
+          <a href="#/shop?category=event-decor" class="nav-link text-sm font-medium text-foreground/80 hover:text-primary transition-colors duration-200 cursor-pointer">
+            Event Décor
+          </a>
+          <a href="#/custom-order" class="nav-link text-sm font-medium text-foreground/80 hover:text-primary transition-colors duration-200 cursor-pointer">
+            Custom Order
+          </a>
+          <a href="#/admin" class="nav-link text-sm font-semibold text-accent hover:text-primary transition-colors duration-200 cursor-pointer border-l border-border pl-4">
+            Admin Panel
+          </a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-3">
+          <a href="#/account" aria-label="My account" class="hidden sm:flex h-10 w-10 items-center justify-center rounded-full hover:bg-muted transition-colors duration-200 cursor-pointer">
+            <i class="ph ph-user text-xl text-foreground/70"></i>
+          </a>
+          <button id="cart-btn" aria-label="Shopping cart" class="relative flex h-10 w-10 items-center justify-center rounded-full hover:bg-muted transition-colors duration-200 cursor-pointer">
+            <i class="ph ph-shopping-bag text-xl text-foreground/70"></i>
+            <span id="cart-count" class="absolute top-1.5 right-1.5 bg-primary text-white text-[9px] font-bold h-4.5 w-4.5 rounded-full flex items-center justify-center scale-0 transition-transform duration-300">0</span>
+          </button>
+
+          <!-- Mobile menu toggle -->
+          <button onclick="toggleMobileMenu(true)" aria-label="Open menu" class="flex md:hidden h-10 w-10 items-center justify-center rounded-full hover:bg-muted transition-colors duration-200 cursor-pointer">
+            <i class="ph ph-list text-2xl text-foreground/70"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" class="fixed inset-0 z-50 flex md:hidden hidden">
+        <div onclick="toggleMobileMenu(false)" class="fixed inset-0 bg-black/40 backdrop-blur-sm"></div>
+        <div class="relative ml-auto flex h-screen w-full max-w-xs flex-col overflow-y-auto bg-background p-6 shadow-2xl border-l border-border">
+          <div class="flex items-center justify-between">
+            <span class="font-heading text-xl font-bold tracking-tight text-primary">EPERKS</span>
+            <button onclick="toggleMobileMenu(false)" aria-label="Close menu" class="flex h-10 w-10 items-center justify-center rounded-full hover:bg-muted cursor-pointer">
+              <i class="ph ph-x text-2xl text-foreground/70"></i>
+            </button>
+          </div>
+          <nav class="mt-8 flex flex-col gap-6" aria-label="Mobile navigation">
+            <a href="#/" onclick="toggleMobileMenu(false)" class="text-lg font-medium text-foreground/80 hover:text-primary">Home</a>
+            <a href="#/shop" onclick="toggleMobileMenu(false)" class="text-lg font-medium text-foreground/80 hover:text-primary">Shop</a>
+            <a href="#/shop?category=wedding-flowers" onclick="toggleMobileMenu(false)" class="text-lg font-medium text-foreground/80 hover:text-primary">Wedding & Nikah</a>
+            <a href="#/shop?category=event-decor" onclick="toggleMobileMenu(false)" class="text-lg font-medium text-foreground/80 hover:text-primary">Event Décor</a>
+            <a href="#/custom-order" onclick="toggleMobileMenu(false)" class="text-lg font-medium text-foreground/80 hover:text-primary">Custom Order</a>
+            <a href="#/admin" onclick="toggleMobileMenu(false)" class="text-lg font-semibold text-accent hover:text-primary border-t border-border pt-4">Admin Panel</a>
+            <a href="#/account" onclick="toggleMobileMenu(false)" class="text-lg font-medium text-foreground/80 hover:text-primary flex items-center gap-2 border-t border-border pt-4">
+              <i class="ph ph-user text-xl"></i> My Account
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="flex-1">
+      <!-- PAGE: HOME -->
+      <div id="page-home" class="page-container active">
+        <!-- Hero -->
+        <section class="relative w-full h-[80vh] min-h-[600px] flex items-center justify-center bg-card overflow-hidden">
+          <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?q=80&w=2560&auto=format&fit=crop"
+                 alt="Beautiful premium bouquet" class="w-full h-full object-cover opacity-60" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.6;" />
+            <div class="absolute inset-0 bg-gradient-to-r from-card via-card/80 to-transparent"></div>
+          </div>
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-2xl space-y-6">
+              <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
+                Handcrafted Elegance,<br/>
+                <span class="text-primary">Delivered to Your Door</span>
+              </h1>
+              <p class="text-lg text-muted-foreground md:text-xl leading-relaxed">
+                Premium handmade bouquets, floral arrangements, and bespoke event décor across the UK. Every piece tells a story of love and luxury.
+              </p>
+              <div class="pt-4 flex flex-wrap gap-4">
+                <a href="#/shop" class="btn-primary">Shop Now</a>
+                <a href="#/custom-order" class="btn-secondary">Custom Order</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="py-20 bg-background">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+              <h2 class="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">Shop by Category</h2>
+              <p class="text-muted-foreground max-w-2xl mx-auto">Discover our handcrafted collections tailored for every special moment.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="home-categories-grid"></div>
+          </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="py-20 bg-card">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+              <div>
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">Featured Products</h2>
+                <p class="text-muted-foreground">Our most loved signature arrangements.</p>
+              </div>
+              <a href="#/shop" class="flex items-center gap-2 text-primary hover:text-primary/80 font-medium text-sm sm:text-base whitespace-nowrap">
+                View All Products <i class="ph ph-arrow-right"></i>
+              </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="home-featured-grid"></div>
+          </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="py-20 bg-background border-t border-border">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+              <div class="text-center">
+                <div class="w-16 h-16 mx-auto bg-card rounded-full flex items-center justify-center mb-6 shadow-sm border border-border text-primary">
+                  <i class="ph ph-heart-straight text-3xl text-primary font-bold"></i>
+                </div>
+                <h3 class="font-heading text-xl font-bold mb-3">Handmade with Love</h3>
+                <p class="text-muted-foreground">Every bouquet is meticulously crafted by our expert artisans to ensure perfection.</p>
+              </div>
+              <div class="text-center">
+                <div class="w-16 h-16 mx-auto bg-card rounded-full flex items-center justify-center mb-6 shadow-sm border border-border text-primary">
+                  <i class="ph ph-truck text-3xl text-primary font-bold"></i>
+                </div>
+                <h3 class="font-heading text-xl font-bold mb-3">Reliable Delivery</h3>
+                <p class="text-muted-foreground">Safe, secure, and timely delivery across the UK straight to your door.</p>
+              </div>
+              <div class="text-center">
+                <div class="w-16 h-16 mx-auto bg-card rounded-full flex items-center justify-center mb-6 shadow-sm border border-border text-primary">
+                  <i class="ph ph-star text-3xl text-primary font-bold"></i>
+                </div>
+                <h3 class="font-heading text-xl font-bold mb-3">Premium Quality</h3>
+                <p class="text-muted-foreground">We use only the finest, most luxurious materials for our floral arrangements.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PAGE: SHOP CATALOG -->
+      <div id="page-shop" class="page-container py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-foreground">Bespoke Catalog</h2>
+          <p class="text-muted-foreground text-sm mt-2">Filter collections and order custom flowers instantly.</p>
+        </div>
+        <div class="flex flex-col md:flex-row gap-4 justify-between items-center mb-8 border-b border-border pb-6">
+          <div class="flex flex-wrap gap-2 justify-center" id="catalog-category-filters"></div>
+          <div class="relative w-full md:w-72">
+            <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-lg"></i>
+            <input type="text" id="catalog-search" placeholder="Search catalog..." oninput="handleCatalogSearch(this.value)"
+                   class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-border rounded-lg focus:outline-none focus:border-primary">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="catalog-grid"></div>
+      </div>
+
+      <!-- PAGE: PRODUCT DETAIL -->
+      <div id="page-product-detail" class="page-container py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start" id="detail-container"></div>
+      </div>
+
+      <!-- PAGE: CUSTOM ORDER -->
+      <div id="page-custom-order" class="page-container py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="text-center space-y-4 max-w-3xl mx-auto">
+          <span class="text-primary font-bold text-xs uppercase tracking-widest block flex items-center justify-center gap-1.5">
+            <i class="ph ph-sparkle"></i> Bespoke Design Studio
+          </span>
+          <h1 class="font-heading text-4xl sm:text-5xl font-bold text-foreground">Custom Floral & Event Styling</h1>
+          <div class="w-16 h-0.5 bg-primary/30 mx-auto mt-4"></div>
+          <p class="text-muted-foreground text-sm sm:text-base leading-relaxed">
+            From luxury wedding archways to custom dining centerpieces, our master florists transform your creative concepts into reality. Complete the details below to request a tailormade proposal.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="space-y-6 lg:col-span-1">
+            <div class="glass-card p-6 rounded-2xl border border-border space-y-6 sticky top-24">
+              <h3 class="font-heading text-lg font-bold text-foreground">Design Process</h3>
+              <div class="space-y-6 text-sm">
+                <div class="flex gap-3">
+                  <span class="w-6 h-6 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold flex items-center justify-center shrink-0">1</span>
+                  <div>
+                    <h4 class="font-bold text-foreground">Inquiry & Inspiration</h4>
+                    <p class="text-muted-foreground mt-0.5">Share your event type, color schemes, budget, and Pinterest boards.</p>
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <span class="w-6 h-6 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold flex items-center justify-center shrink-0">2</span>
+                  <div>
+                    <h4 class="font-bold text-foreground">Design Consultation</h4>
+                    <p class="text-muted-foreground mt-0.5">Our design consultant will contact you to review floral ideas and styling directions.</p>
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <span class="w-6 h-6 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold flex items-center justify-center shrink-0">3</span>
+                  <div>
+                    <h4 class="font-bold text-foreground">Tailormade Proposal</h4>
+                    <p class="text-muted-foreground mt-0.5">Receive a detailed moodboard layout and budget estimate for your approval.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2">
+            <form id="custom-order-form" onsubmit="handleCustomOrderSubmit(event)" class="glass-card p-8 rounded-2xl border border-border space-y-6">
+              <h2 class="font-heading text-2xl font-bold text-foreground mb-4">Request a Consultation</h2>
+              <div class="space-y-4">
+                <h3 class="text-sm font-bold text-primary border-b border-border pb-1 uppercase tracking-wider">1. Contact Information</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-muted-foreground mb-1.5">Your Name *</label>
+                    <input type="text" id="co-name" placeholder="First & last name" required class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg focus:outline-none focus:border-primary">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-muted-foreground mb-1.5">Email Address *</label>
+                    <input type="email" id="co-email" placeholder="email@example.com" required class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg focus:outline-none focus:border-primary">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-muted-foreground mb-1.5">Phone Number *</label>
+                  <input type="tel" id="co-phone" placeholder="e.g. +44 7123 456789" required class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg focus:outline-none focus:border-primary">
+                </div>
+              </div>
+
+              <div class="space-y-4 pt-4">
+                <h3 class="text-sm font-bold text-primary border-b border-border pb-1 uppercase tracking-wider">2. Event & Design details</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-muted-foreground mb-1.5">Occasion / Event Type</label>
+                    <select id="co-occasion" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg focus:outline-none focus:border-primary">
+                      <option value="">Select event type...</option>
+                      <option value="Wedding">Wedding Styling</option>
+                      <option value="Bridal Shower">Bridal Shower</option>
+                      <option value="Birthday">Anniversary / Birthday</option>
+                      <option value="Corporate">Corporate Function</option>
+                      <option value="Private Home">Private Dinner Decor</option>
+                      <option value="Other">Bespoke Gift Arrangement</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-muted-foreground mb-1.5">Preferred Arrangement Size</label>
+                    <select id="co-size" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg focus:outline-none focus:border-primary">
+                      <option value="">Select size...</option>
+                      <option value="Small">Small / Accent Accents</option>
+                      <option value="Medium">Medium Centerpiece</option>
+                      <option value="Large">Large Display Bouquet</option>
+                      <option value="Grand/Event">Grand Archway / Complete Styling</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-muted-foreground mb-1.5">Preferred Colors</label>
+                    <input type="text" id="co-colors" placeholder="e.g. Blush Pink, Ivory, Soft Sage" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-muted-foreground mb-1.5">Estimated Budget (£)</label>
+                    <input type="number" id="co-budget" placeholder="e.g. 500" min="0" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg focus:outline-none">
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-4 pt-4">
+                <h3 class="text-sm font-bold text-primary border-b border-border pb-1 uppercase tracking-wider">3. Date & Delivery Location</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-muted-foreground mb-1.5">Target Event / Delivery Date</label>
+                    <input type="date" id="co-date" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-muted-foreground mb-1.5">Delivery Address</label>
+                    <input type="text" id="co-address" placeholder="Venue name or address" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg focus:outline-none">
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-4 pt-4">
+                <h3 class="text-sm font-bold text-primary border-b border-border pb-1 uppercase tracking-wider">4. Description & Visual Inspiration</h3>
+                <div>
+                  <label class="block text-xs font-semibold text-muted-foreground mb-1.5">Card Message (If sending as a gift)</label>
+                  <input type="text" id="co-msg" placeholder="Written message on florist card..." class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-muted-foreground mb-1.5">Detailed Instructions or Theme Description</label>
+                  <textarea id="co-instructions" placeholder="Describe your design vision, flower requests, layout constraints, etc..." rows="4" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg focus:outline-none resize-none"></textarea>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-muted-foreground mb-1.5">Moodboard or Inspiration Image</label>
+                  <div onclick="document.getElementById('co-file').click()"
+                       class="border border-dashed border-border hover:border-primary/50 transition-colors p-6 rounded-lg text-center cursor-pointer space-y-2 bg-muted/10">
+                    <i class="ph ph-upload text-2xl mx-auto text-muted-foreground block"></i>
+                    <p class="text-sm font-medium text-foreground" id="upload-filename">Click to upload inspiration image</p>
+                    <p class="text-xs text-muted-foreground">Supports JPG, PNG, WebP up to 5MB.</p>
+                  </div>
+                  <input type="file" id="co-file" accept="image/*" class="hidden" onchange="handleMockFileChange(event)">
+                </div>
+              </div>
+
+              <div id="co-form-msg" class="hidden text-sm font-semibold p-3.5 rounded-lg border"></div>
+              <button type="submit" class="btn-primary w-full py-3 flex items-center justify-center gap-2 cursor-pointer">
+                <i class="ph ph-sparkle"></i> Submit Bespoke Request
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: CHECKOUT -->
+      <div id="page-checkout" class="page-container py-12 max-w-4xl mx-auto px-4 sm:px-6">
+        <h2 class="font-heading text-3xl font-bold text-foreground mb-8 text-center">Secure Checkout</h2>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          <div class="md:col-span-7 bg-white p-6 rounded-2xl border border-border space-y-6">
+            <h3 class="text-lg font-bold text-foreground border-b border-border pb-2">1. Delivery Address</h3>
+            <form id="checkout-form" onsubmit="processCheckoutOrder(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Full Name *</label>
+                  <input type="text" id="chk-name" required placeholder="John Doe" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Phone Number *</label>
+                  <input type="tel" id="chk-phone" required placeholder="+44 7911 12345" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Address Line 1 *</label>
+                <input type="text" id="chk-addr1" required placeholder="Flat / Building / House No." class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold mb-1">City *</label>
+                  <input type="text" id="chk-city" required placeholder="London" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Postcode *</label>
+                  <input type="text" id="chk-post" required placeholder="SW1A 1AA" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
+                </div>
+              </div>
+
+              <h3 class="text-lg font-bold text-foreground border-b border-border pt-4 pb-2">2. Payment Method</h3>
+              <div class="space-y-2">
+                <label class="border border-border rounded-lg p-3.5 flex items-center justify-between cursor-pointer hover:bg-muted/30">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="chkPayment" value="STRIPE" checked class="text-primary">
+                    <span class="text-sm font-semibold">Credit/Debit Card (Stripe)</span>
+                  </div>
+                  <i class="ph ph-credit-card text-xl text-primary"></i>
+                </label>
+                <label class="border border-border rounded-lg p-3.5 flex items-center justify-between cursor-pointer hover:bg-muted/30">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="chkPayment" value="PAYPAL" class="text-primary">
+                    <span class="text-sm font-semibold">PayPal</span>
+                  </div>
+                  <i class="ph ph-paypal-logo text-xl text-blue-600"></i>
+                </label>
+                <label class="border border-border rounded-lg p-3.5 flex items-center justify-between cursor-pointer hover:bg-muted/30">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="chkPayment" value="REVOLUT" class="text-primary">
+                    <span class="text-sm font-semibold">Revolut Pay</span>
+                  </div>
+                  <i class="ph ph-arrows-left-right text-xl text-purple-600"></i>
+                </label>
+                <label class="border border-border rounded-lg p-3.5 flex items-center justify-between cursor-pointer hover:bg-muted/30">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="chkPayment" value="COD" class="text-primary">
+                    <span class="text-sm font-semibold">Cash on Delivery (COD)</span>
+                  </div>
+                  <i class="ph ph-hand-coins text-xl text-green-600"></i>
+                </label>
+              </div>
+              <button type="submit" class="w-full btn-primary py-3.5 mt-6 text-base shadow-lg">Place Secure Order</button>
+            </form>
+          </div>
+
+          <div class="md:col-span-5 bg-card p-6 rounded-2xl border border-border space-y-4">
+            <h3 class="text-lg font-heading font-bold text-foreground">Order Summary</h3>
+            <div class="divide-y divide-border" id="checkout-items-list"></div>
+            <div class="pt-4 space-y-2">
+              <div class="flex justify-between text-sm">
+                <span class="text-muted-foreground">Subtotal</span>
+                <span id="chk-subtotal">£0.00</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-muted-foreground">Delivery Charge</span>
+                <span id="chk-delivery">£5.00</span>
+              </div>
+              <div class="flex justify-between font-bold text-base border-t border-border pt-3 text-primary">
+                <span>Total Amount</span>
+                <span id="chk-total">£0.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: ORDER SUCCESS -->
+      <div id="page-success" class="page-container py-20 max-w-lg mx-auto text-center px-4 sm:px-6">
+        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-600">
+          <i class="ph ph-check-circle text-5xl"></i>
+        </div>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-foreground mb-3">Order Confirmed!</h2>
+        <p class="text-muted-foreground mb-1 text-sm sm:text-base">Thank you for shopping with EPERKS.</p>
+        <p class="text-xs text-muted-foreground">Order Reference ID: <span id="success-ref" class="font-bold text-primary">EP-83719</span></p>
+        <div class="bg-card border border-border rounded-2xl p-6 my-8 text-left space-y-3">
+          <h4 class="font-semibold text-sm border-b border-border pb-1.5">Delivery Details:</h4>
+          <p class="text-xs text-muted-foreground">Deliver To: <span class="font-bold text-foreground" id="success-name">John Doe</span></p>
+          <p class="text-xs text-muted-foreground">Shipping Address: <span class="font-bold text-foreground" id="success-addr">London, SW1A 1AA</span></p>
+          <p class="text-xs text-muted-foreground">Payment Method: <span class="font-bold text-foreground" id="success-method">Card (Stripe)</span></p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#/" class="btn-primary">Return to Home</a>
+          <a href="#/shop" class="btn-secondary">Shop More Items</a>
+        </div>
+      </div>
+
+      <!-- PAGE: CUSTOMER ACCOUNT -->
+      <div id="page-account" class="page-container py-12 max-w-4xl mx-auto px-4 sm:px-6">
+        <div id="account-unauthed" class="max-w-md mx-auto bg-white p-6 rounded-2xl border border-border space-y-6">
+          <h2 class="font-heading text-2xl font-bold text-center text-foreground">Sign In / Register</h2>
+          <form onsubmit="handleAccountLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Email Address</label>
+              <input type="email" id="login-email" required placeholder="user@example.com" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Password</label>
+              <input type="password" id="login-pass" required placeholder="••••••••" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg focus:outline-none">
+            </div>
+            <button type="submit" class="w-full btn-primary py-2.5">Sign In</button>
+          </form>
+        </div>
+        <div id="account-authed" class="space-y-8 hidden">
+          <div class="bg-card p-6 rounded-2xl border border-border flex items-center justify-between">
+            <div>
+              <h2 class="font-heading text-2xl font-bold text-foreground">Welcome Back, <span id="user-display-name">Jane Doe</span></h2>
+              <p class="text-xs text-muted-foreground mt-1">Status: Regular Customer (Verified)</p>
+            </div>
+            <button onclick="handleLogout()" class="px-4 py-2 border border-primary/40 text-primary rounded-lg text-xs font-bold hover:bg-primary hover:text-white transition-colors cursor-pointer">Sign Out</button>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-border">
+            <h3 class="font-heading text-lg font-bold border-b border-border pb-3 mb-4">Your Past Orders</h3>
+            <div class="divide-y divide-border space-y-4" id="order-history-list"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-card border-t border-border" role="contentinfo">
+      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="space-y-4">
+            <a href="#/" class="inline-block cursor-pointer">
+              <span class="font-heading text-2xl font-bold text-primary">EPERKS</span>
+            </a>
+            <p class="text-sm leading-relaxed text-muted-foreground">
+              Premium handmade bouquets and event décor, crafted with love in the United Kingdom. Every arrangement tells a story.
+            </p>
+            <div class="flex items-center gap-3 pt-2">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                 class="flex h-9 w-9 items-center justify-center rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-colors duration-200 cursor-pointer">
+                <i class="ph ph-instagram-logo text-lg"></i>
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+                 class="flex h-9 w-9 items-center justify-center rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-colors duration-200 cursor-pointer">
+                <i class="ph ph-facebook-logo text-lg"></i>
+              </a>
+              <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"
+                 class="flex h-9 w-9 items-center justify-center rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-colors duration-200 cursor-pointer">
+                <i class="ph ph-pinterest-logo text-lg"></i>
+              </a>
+              <a href="https://wa.me/447000000000" target="_blank" id="footer-whatsapp" rel="noopener noreferrer" aria-label="WhatsApp"
+                 class="flex h-9 w-9 items-center justify-center rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-colors duration-200 cursor-pointer">
+                <i class="ph ph-whatsapp-logo text-lg"></i>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-heading text-sm font-semibold uppercase tracking-wider text-foreground">Quick Links</h3>
+            <ul class="mt-4 space-y-2">
+              <li><a href="#/shop" class="text-sm text-muted-foreground hover:text-primary cursor-pointer">Shop All</a></li>
+              <li><a href="#/shop?category=bouquets" class="text-sm text-muted-foreground hover:text-primary cursor-pointer">Bouquets</a></li>
+              <li><a href="#/shop?category=wedding-flowers" class="text-sm text-muted-foreground hover:text-primary cursor-pointer">Wedding Flowers</a></li>
+              <li><a href="#/shop?category=event-decor" class="text-sm text-muted-foreground hover:text-primary cursor-pointer">Event Décor</a></li>
+              <li><a href="#/custom-order" class="text-sm text-muted-foreground hover:text-primary cursor-pointer">Custom Order</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-heading text-sm font-semibold uppercase tracking-wider text-foreground">Customer Service</h3>
+            <ul class="mt-4 space-y-2">
+              <li><a href="#/account" class="text-sm text-muted-foreground hover:text-primary cursor-pointer">My Account</a></li>
+              <li><a href="#/account" class="text-sm text-muted-foreground hover:text-primary cursor-pointer">Order History</a></li>
+              <li><a href="#delivery" class="text-sm text-muted-foreground hover:text-primary cursor-pointer">Delivery Policy</a></li>
+              <li><a href="#privacy" class="text-sm text-muted-foreground hover:text-primary cursor-pointer">Privacy Policy</a></li>
+              <li><a href="#terms" class="text-sm text-muted-foreground hover:text-primary cursor-pointer">Terms & Conditions</a></li>
+              <li><a href="#refund" class="text-sm text-muted-foreground hover:text-primary cursor-pointer">Refund Policy</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-heading text-sm font-semibold uppercase tracking-wider text-foreground">Get in Touch</h3>
+            <ul class="mt-4 space-y-3">
+              <li class="flex items-start gap-2 text-sm text-muted-foreground">
+                <i class="ph ph-map-pin text-primary text-base shrink-0 mt-0.5"></i>
+                <span>London, United Kingdom</span>
+              </li>
+              <li>
+                <a href="mailto:hello@eperks.co.uk" class="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors duration-200 cursor-pointer">
+                  <i class="ph ph-envelope text-primary text-base shrink-0"></i> hello@eperks.co.uk
+                </a>
+              </li>
+              <li>
+                <a href="tel:+447000000000" id="footer-phone" class="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors duration-200 cursor-pointer">
+                  <i class="ph ph-phone text-primary text-base shrink-0"></i> +44 700 000 0000
+                </a>
+              </li>
+            </ul>
+
+            <div class="mt-6">
+              <h4 class="text-sm font-medium text-foreground">Newsletter</h4>
+              <p class="mt-1 text-xs text-muted-foreground">Get updates on new collections and offers.</p>
+              <form class="mt-2 flex gap-2" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                <input type="email" placeholder="Your email" required class="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm focus:border-primary focus:outline-none">
+                <button type="submit" class="h-9 shrink-0 rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground hover:opacity-90">Join</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="mt-10 border-t border-border pt-6 text-center">
+          <p class="text-xs text-muted-foreground">© <span id="year">2026</span> EPERKS LIMITED. All rights reserved. Handmade in the UK.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WHATSAPP FLOATING -->
+    <a href="https://wa.me/447000000000" target="_blank" rel="noopener noreferrer" id="floating-whatsapp"
+       class="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl hover:scale-110 active:scale-95 transition-all">
+      <i class="ph ph-whatsapp-logo text-3xl"></i>
+    </a>
+  </div>
+
+  <!-- ================= ADMIN LAYOUT WRAPPER (HIDDEN BY DEFAULT) ================= -->
+  <div id="admin-layout" class="hidden flex h-screen w-screen overflow-hidden bg-background">
+    <!-- Sidebar -->
+    <div class="flex h-full w-64 flex-col border-r border-border bg-card">
+      <div class="flex h-16 shrink-0 items-center px-6 border-b border-border">
+        <span class="font-heading text-xl font-bold text-primary">EPERKS Admin</span>
+      </div>
+      <div class="flex flex-1 flex-col overflow-y-auto">
+        <nav class="flex-1 space-y-1 px-4 py-4" id="admin-sidebar-nav">
+          <a href="#/admin" class="admin-nav-link group flex items-center rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground">
+            <i class="ph ph-squares-four mr-3 h-5 w-5"></i> Dashboard
+          </a>
+          <a href="#/admin/orders" class="admin-nav-link group flex items-center rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground">
+            <i class="ph ph-shopping-bag mr-3 h-5 w-5"></i> Orders
+          </a>
+          <a href="#/admin/products" class="admin-nav-link group flex items-center rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground">
+            <i class="ph ph-flower mr-3 h-5 w-5"></i> Products
+          </a>
+          <a href="#/admin/categories" class="admin-nav-link group flex items-center rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground">
+            <i class="ph ph-folder-open mr-3 h-5 w-5"></i> Categories
+          </a>
+          <a href="#/admin/discounts" class="admin-nav-link group flex items-center rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground">
+            <i class="ph ph-tag mr-3 h-5 w-5"></i> Discounts
+          </a>
+          <a href="#/admin/customers" class="admin-nav-link group flex items-center rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground">
+            <i class="ph ph-users mr-3 h-5 w-5"></i> Customers
+          </a>
+          <a href="#/admin/settings" class="admin-nav-link group flex items-center rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground">
+            <i class="ph ph-gear mr-3 h-5 w-5"></i> Settings
+          </a>
+        </nav>
+      </div>
+      <div class="border-t border-border p-4">
+        <a href="#/" class="group flex w-full items-center rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-primary">
+          <i class="ph ph-sign-out mr-3 h-5 w-5"></i> Public Store
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex flex-1 flex-col overflow-hidden">
+      <!-- Admin Header -->
+      <header class="flex h-16 shrink-0 items-center justify-between border-b border-border bg-background px-6">
+        <h1 id="admin-page-title" class="font-heading text-xl font-bold text-foreground">Dashboard</h1>
+        <div class="flex items-center gap-4">
+          <span class="text-xs font-semibold px-2.5 py-1 bg-primary/10 text-primary rounded-full">Admin Mode</span>
+        </div>
+      </header>
+
+      <!-- Admin View Panels -->
+      <main class="flex-1 overflow-y-auto p-6 md:p-8">
+        <!-- Dashboard sub-page -->
+        <div id="admin-subpage-dashboard" class="admin-subpage-container space-y-8 active">
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="glass-card rounded-2xl p-6 border border-border flex items-center justify-between">
+              <div class="space-y-2">
+                <span class="text-sm font-medium text-muted-foreground">Total Revenue</span>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-2xl font-bold text-foreground" id="admin-stat-revenue">£12,450.00</span>
+                  <span class="inline-flex items-center text-xs font-semibold text-emerald-600"><i class="ph ph-arrow-up mr-0.5"></i>12%</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-card p-3 border border-border text-primary"><i class="ph ph-currency-gbp text-2xl"></i></div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 border border-border flex items-center justify-between">
+              <div class="space-y-2">
+                <span class="text-sm font-medium text-muted-foreground">Total Orders</span>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-2xl font-bold text-foreground" id="admin-stat-orders">142</span>
+                  <span class="inline-flex items-center text-xs font-semibold text-emerald-600"><i class="ph ph-arrow-up mr-0.5"></i>8%</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-card p-3 border border-border text-primary"><i class="ph ph-shopping-bag text-2xl"></i></div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 border border-border flex items-center justify-between">
+              <div class="space-y-2">
+                <span class="text-sm font-medium text-muted-foreground">Total Customers</span>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-2xl font-bold text-foreground" id="admin-stat-customers">89</span>
+                  <span class="inline-flex items-center text-xs font-semibold text-emerald-600"><i class="ph ph-arrow-up mr-0.5"></i>4%</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-card p-3 border border-border text-primary"><i class="ph ph-users text-2xl"></i></div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 border border-border flex items-center justify-between">
+              <div class="space-y-2">
+                <span class="text-sm font-medium text-muted-foreground">Active Products</span>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-2xl font-bold text-foreground" id="admin-stat-products">48</span>
+                  <span class="inline-flex items-center text-xs font-semibold text-rose-600"><i class="ph ph-arrow-down mr-0.5"></i>2%</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-card p-3 border border-border text-primary"><i class="ph ph-flower text-2xl"></i></div>
+            </div>
+          </div>
+
+          <!-- Tables Grid -->
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+            <div class="lg:col-span-2 glass-card rounded-2xl border border-border p-6 space-y-6">
+              <div class="flex items-center justify-between">
+                <h2 class="font-heading text-xl font-bold text-foreground">Recent Orders</h2>
+                <a href="#/admin/orders" class="text-sm text-primary font-semibold hover:text-primary/80">View All</a>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-border text-xs font-semibold text-muted-foreground uppercase"><th class="py-3 px-4">Order Ref</th><th class="py-3 px-4">Customer</th><th class="py-3 px-4">Date</th><th class="py-3 px-4">Status</th><th class="py-3 px-4 text-right">Amount</th></tr>
+                  </thead>
+                  <tbody id="admin-recent-orders-list" class="divide-y divide-border text-sm"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="glass-card rounded-2xl border border-border p-6 space-y-6">
+              <h2 class="font-heading text-xl font-bold text-foreground">Top Categories</h2>
+              <div class="space-y-4" id="admin-top-categories-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orders sub-page -->
+        <div id="admin-subpage-orders" class="admin-subpage-container space-y-6">
+           <div>
+              <h1 class="font-heading text-3xl font-bold text-foreground">Order Management</h1>
+              <p class="text-muted-foreground mt-1 text-sm">
+                Manage customer orders, update shipment statuses, and track payment receipts.
+              </p>
+           </div>
+
+           <!-- Filter and Search Bar -->
+           <div class="flex flex-col lg:flex-row gap-4 items-center justify-between bg-card p-4 rounded-xl border border-border">
+              <div class="relative w-full lg:w-96">
+                <input
+                  type="text"
+                  id="admin-orders-search"
+                  oninput="handleAdminOrdersSearch(this.value)"
+                  placeholder="Search Order #, customer name or email..."
+                  class="w-full pl-10 pr-4 py-2 bg-background border border-border rounded-lg text-sm focus:outline-none focus:border-primary text-foreground"
+                />
+                <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground text-lg"></i>
+              </div>
+
+              <!-- Status Filter Chips -->
+              <div class="flex flex-wrap gap-1.5 w-full lg:w-auto" id="admin-orders-status-filters"></div>
+           </div>
+
+           <div class="glass-card rounded-2xl border border-border overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-border bg-card text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                      <th class="py-4 px-6">Order ID</th>
+                      <th class="py-4 px-6">Customer</th>
+                      <th class="py-4 px-6">Delivery Date</th>
+                      <th class="py-4 px-6">Delivery Slot</th>
+                      <th class="py-4 px-6">Payment</th>
+                      <th class="py-4 px-6">Status</th>
+                      <th class="py-4 px-6 text-right">Amount</th>
+                      <th class="py-4 px-6 text-center">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-orders-table-body" class="divide-y divide-border text-sm"></tbody>
+                </table>
+              </div>
+           </div>
+        </div>
+
+        <!-- Products sub-page -->
+        <div id="admin-subpage-products" class="admin-subpage-container space-y-6">
+           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                 <h1 class="font-heading text-3xl font-bold text-foreground">Products</h1>
+                 <p class="text-muted-foreground mt-1">Manage your catalogue, variants, and stock levels.</p>
+              </div>
+              <button onclick="openAdminProductModal()" class="btn-primary flex items-center justify-center gap-2 py-2.5 px-4 cursor-pointer self-start sm:self-auto">
+                 <i class="ph ph-plus font-bold"></i>
+                 Add Product
+              </button>
+           </div>
+
+           <!-- Filter and Search Bar -->
+           <div class="flex gap-3 max-w-md">
+             <div class="relative flex-1">
+               <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"></i>
+               <input
+                 type="text"
+                 id="admin-products-search"
+                 oninput="handleAdminProductsSearch(this.value)"
+                 placeholder="Search products..."
+                 class="w-full pl-10 pr-4 py-2.5 bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring/20 outline-none transition-all duration-200"
+               />
+             </div>
+           </div>
+
+           <div class="glass-card rounded-2xl border border-border p-6">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-border text-xs font-semibold text-muted-foreground uppercase">
+                      <th class="py-3 px-4">Image</th>
+                      <th class="py-3 px-4">Product Name</th>
+                      <th class="py-3 px-4">Category</th>
+                      <th class="py-3 px-4">Base Price</th>
+                      <th class="py-3 px-4">Stock Status</th>
+                      <th class="py-3 px-4">Status</th>
+                      <th class="py-3 px-4 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-products-table-body" class="divide-y divide-border text-sm"></tbody>
+                </table>
+              </div>
+           </div>
+        </div>
+
+        <!-- Categories sub-page -->
+        <div id="admin-subpage-categories" class="admin-subpage-container space-y-6">
+           <div class="flex justify-between items-center">
+              <h2 class="font-heading text-xl font-bold text-foreground">Categories</h2>
+              <button onclick="openAdminCategoryModal()" class="btn-primary py-2 px-4 text-xs flex items-center gap-1.5"><i class="ph ph-plus"></i> Add Category</button>
+           </div>
+           <div class="glass-card rounded-2xl border border-border p-6">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-border text-xs font-semibold text-muted-foreground uppercase"><th class="py-3 px-4">Image</th><th class="py-3 px-4">Title</th><th class="py-3 px-4">Slug</th><th class="py-3 px-4 text-center">Actions</th></tr>
+                  </thead>
+                  <tbody id="admin-categories-table-body" class="divide-y divide-border text-sm"></tbody>
+                </table>
+              </div>
+           </div>
+        </div>
+
+        <!-- Discounts sub-page -->
+        <div id="admin-subpage-discounts" class="admin-subpage-container space-y-6">
+           <div class="flex justify-between items-center">
+              <h2 class="font-heading text-xl font-bold text-foreground">Discount Codes</h2>
+              <button onclick="openAdminDiscountModal()" class="btn-primary py-2 px-4 text-xs flex items-center gap-1.5"><i class="ph ph-plus"></i> Add Discount</button>
+           </div>
+           <div class="glass-card rounded-2xl border border-border p-6">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-border text-xs font-semibold text-muted-foreground uppercase"><th class="py-3 px-4">Promo Code</th><th class="py-3 px-4">Discount %</th><th class="py-3 px-4">Status</th><th class="py-3 px-4 text-center">Actions</th></tr>
+                  </thead>
+                  <tbody id="admin-discounts-table-body" class="divide-y divide-border text-sm"></tbody>
+                </table>
+              </div>
+           </div>
+        </div>
+
+        <!-- Customers sub-page -->
+        <div id="admin-subpage-customers" class="admin-subpage-container space-y-6">
+           <div class="glass-card rounded-2xl border border-border p-6 space-y-4">
+              <h2 class="font-heading text-xl font-bold text-foreground">Registered Customers</h2>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-border text-xs font-semibold text-muted-foreground uppercase"><th class="py-3 px-4">Email</th><th class="py-3 px-4">Role</th><th class="py-3 px-4">Verification</th><th class="py-3 px-4 text-center">Actions</th></tr>
+                  </thead>
+                  <tbody id="admin-customers-table-body" class="divide-y divide-border text-sm"></tbody>
+                </table>
+              </div>
+           </div>
+        </div>
+
+        <!-- Settings sub-page -->
+        <div id="admin-subpage-settings" class="admin-subpage-container space-y-6">
+           <div class="glass-card rounded-2xl border border-border p-6 space-y-6">
+              <h2 class="font-heading text-xl font-bold text-foreground">Store Settings</h2>
+              <form id="admin-settings-form" onsubmit="saveAdminSettings(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold mb-1">WhatsApp Support Number</label>
+                    <input type="text" id="setting-whatsapp" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Phone Number</label>
+                    <input type="text" id="setting-phone" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Free Delivery Threshold (£)</label>
+                    <input type="number" id="setting-threshold" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Standard Delivery Fee (£)</label>
+                    <input type="number" id="setting-standard" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Urgent Delivery Fee (£)</label>
+                    <input type="number" id="setting-urgent" class="w-full px-3 py-2 text-sm bg-background border border-border rounded-lg">
+                  </div>
+                </div>
+                <button type="submit" class="btn-primary py-2 px-6">Save Settings</button>
+              </form>
+           </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= MOCK SIDE MODALS FOR ADMIN CRUD ================= -->
+  <!-- Product Modal -->
+  <div id="admin-product-modal" class="fixed inset-0 z-[60] flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeAdminProductModal()"></div>
+    <div class="relative bg-background border border-border rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 class="font-heading text-lg font-bold" id="product-modal-title">Add Product</h3>
+      <form id="admin-product-form" onsubmit="saveAdminProduct(event)" class="space-y-3">
+        <input type="hidden" id="ap-id">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Name *</label>
+          <input type="text" id="ap-name" required class="w-full px-3 py-1.5 text-sm bg-white border border-border rounded-lg">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Slug *</label>
+          <input type="text" id="ap-slug" required class="w-full px-3 py-1.5 text-sm bg-white border border-border rounded-lg">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Category *</label>
+            <select id="ap-category" required class="w-full px-3 py-1.5 text-sm bg-white border border-border rounded-lg"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Base Price (£) *</label>
+            <input type="number" step="0.01" id="ap-price" required class="w-full px-3 py-1.5 text-sm bg-white border border-border rounded-lg">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Image URL *</label>
+          <input type="text" id="ap-image" required class="w-full px-3 py-1.5 text-sm bg-white border border-border rounded-lg">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Stock Status</label>
+            <select id="ap-stock" class="w-full px-3 py-1.5 text-sm bg-white border border-border rounded-lg">
+              <option value="IN_STOCK">In Stock</option>
+              <option value="LOW_STOCK">Low Stock</option>
+              <option value="OUT_OF_STOCK">Sold Out</option>
+            </select>
+          </div>
+          <div class="flex items-center pt-5">
+            <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <input type="checkbox" id="ap-featured" class="text-primary"> Featured
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="w-full btn-primary py-2 mt-2">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Category Modal -->
+  <div id="admin-category-modal" class="fixed inset-0 z-[60] flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeAdminCategoryModal()"></div>
+    <div class="relative bg-background border border-border rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <h3 class="font-heading text-lg font-bold">Add Category</h3>
+      <form id="admin-category-form" onsubmit="saveAdminCategory(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Title *</label>
+          <input type="text" id="ac-title" required class="w-full px-3 py-1.5 text-sm bg-white border border-border rounded-lg">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Slug *</label>
+          <input type="text" id="ac-slug" required class="w-full px-3 py-1.5 text-sm bg-white border border-border rounded-lg">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Image URL *</label>
+          <input type="text" id="ac-image" required class="w-full px-3 py-1.5 text-sm bg-white border border-border rounded-lg">
+        </div>
+        <button type="submit" class="w-full btn-primary py-2 mt-2">Save Category</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Discount Modal -->
+  <div id="admin-discount-modal" class="fixed inset-0 z-[60] flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeAdminDiscountModal()"></div>
+    <div class="relative bg-background border border-border rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <h3 class="font-heading text-lg font-bold">Add Discount</h3>
+      <form id="admin-discount-form" onsubmit="saveAdminDiscount(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Promo Code *</label>
+          <input type="text" id="ad-code" required class="w-full px-3 py-1.5 text-sm bg-white border border-border rounded-lg">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Percentage *</label>
+          <input type="number" id="ad-percentage" required min="1" max="100" class="w-full px-3 py-1.5 text-sm bg-white border border-border rounded-lg">
+        </div>
+        <button type="submit" class="w-full btn-primary py-2 mt-2">Save Discount</button>
+      </form>
+    </div>
+  </div>
+  <!-- Order Details Management Modal -->
+  <div id="admin-order-modal" class="fixed inset-0 z-[60] flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeAdminOrderModal()"></div>
+    <div class="relative bg-background border border-border rounded-2xl max-w-4xl w-full p-6 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto m-4">
+      <!-- Header -->
+      <div class="flex justify-between items-center border-b border-border pb-4">
+        <div>
+          <h3 class="font-heading text-2xl font-bold text-foreground" id="ao-modal-title">Order #EP-1234</h3>
+          <p class="text-xs text-muted-foreground mt-1" id="ao-modal-date">Placed on Monday, July 6, 2026</p>
+        </div>
+        <button onclick="closeAdminOrderModal()" class="text-muted-foreground hover:text-foreground cursor-pointer"><i class="ph ph-x text-2xl"></i></button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Column: Items, Customer, Delivery -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Items Card -->
+          <div class="bg-white rounded-xl border border-border p-4">
+            <h4 class="font-bold text-foreground mb-3">Order Items</h4>
+            <div id="ao-modal-items" class="space-y-3"></div>
+            <div class="mt-4 pt-4 border-t border-border space-y-2 text-xs">
+              <div class="flex justify-between text-muted-foreground">
+                <span>Subtotal</span>
+                <span id="ao-modal-subtotal">£0.00</span>
+              </div>
+              <div class="flex justify-between text-muted-foreground">
+                <span>Delivery</span>
+                <span id="ao-modal-delivery">Free</span>
+              </div>
+              <div class="flex justify-between font-bold text-foreground text-sm pt-2 border-t border-border">
+                <span>Total</span>
+                <span id="ao-modal-total">£0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Details -->
+          <div class="bg-white rounded-xl border border-border p-4">
+            <h4 class="font-bold text-foreground mb-3">Customer Details</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <span class="block text-[10px] font-bold text-muted-foreground uppercase mb-0.5">Name</span>
+                <span class="text-foreground" id="ao-modal-cust-name">-</span>
+              </div>
+              <div>
+                <span class="block text-[10px] font-bold text-muted-foreground uppercase mb-0.5">Email</span>
+                <span class="text-foreground" id="ao-modal-cust-email">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Delivery Address -->
+          <div class="bg-white rounded-xl border border-border p-4">
+            <h4 class="font-bold text-foreground mb-3">Delivery Address</h4>
+            <div class="text-xs space-y-1" id="ao-modal-address"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Status Form -->
+        <div class="lg:col-span-5 space-y-6">
+          <form onsubmit="saveAdminOrderChanges(event)" class="bg-white rounded-xl border border-border p-4 space-y-4">
+            <h4 class="font-bold text-foreground mb-2">Update Status</h4>
+            <input type="hidden" id="ao-modal-index">
+            
+            <div>
+              <label class="block text-xs font-bold text-foreground mb-1">Order Status</label>
+              <select id="ao-modal-status" class="w-full px-3 py-1.5 text-sm bg-white border border-border rounded-lg">
+                <option value="PENDING">PENDING</option>
+                <option value="PAYMENT_PENDING">PAYMENT_PENDING</option>
+                <option value="PAID">PAID</option>
+                <option value="CONFIRMED">CONFIRMED</option>
+                <option value="PREPARING">PREPARING</option>
+                <option value="READY_FOR_COLLECTION">READY_FOR_COLLECTION</option>
+                <option value="OUT_FOR_DELIVERY">OUT_FOR_DELIVERY</option>
+                <option value="DELIVERED">DELIVERED</option>
+                <option value="CANCELLED">CANCELLED</option>
+                <option value="REFUNDED">REFUNDED</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-foreground mb-1">Payment Status</label>
+              <select id="ao-modal-paystatus" class="w-full px-3 py-1.5 text-sm bg-white border border-border rounded-lg">
+                <option value="UNPAID">UNPAID</option>
+                <option value="PENDING">PENDING</option>
+                <option value="PAID">PAID</option>
+                <option value="FAILED">FAILED</option>
+                <option value="REFUNDED">REFUNDED</option>
+                <option value="COD_PENDING">COD_PENDING</option>
+                <option value="COD_RECEIVED">COD_RECEIVED</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-foreground mb-1">Admin Note</label>
+              <textarea id="ao-modal-note" placeholder="Internal notes..." rows="3" class="w-full px-3 py-1.5 text-sm bg-white border border-border rounded-lg resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full btn-primary py-2 mt-2">Save Changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- CART SIDEBAR DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+    <div class="absolute inset-0 bg-black/45 backdrop-blur-sm" onclick="toggleCartDrawer(false)"></div>
+    <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+      <div class="w-screen max-w-md bg-background border-l border-border flex flex-col shadow-2xl">
+        <div class="p-6 border-b border-border flex items-center justify-between">
+          <h2 class="font-heading text-2xl font-bold text-primary">Shopping Cart</h2>
+          <button class="p-2 text-muted-foreground hover:text-primary cursor-pointer" onclick="toggleCartDrawer(false)">
+            <i class="ph ph-x text-2xl"></i>
+          </button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+          <div id="cart-empty" class="flex flex-col items-center justify-center h-full text-center text-muted-foreground space-y-4">
+            <i class="ph ph-shopping-bag text-5xl opacity-40"></i>
+            <p class="font-medium">Your cart is empty.</p>
+            <button class="btn-primary" onclick="toggleCartDrawer(false)">Continue Shopping</button>
+          </div>
+          <div id="cart-list" class="space-y-4"></div>
+        </div>
+        <div id="cart-footer" class="p-6 border-t border-border bg-muted/30 space-y-4 hidden">
+          <div class="flex justify-between text-foreground">
+            <span class="font-semibold text-sm">Subtotal</span>
+            <span id="cart-subtotal" class="font-bold text-lg text-primary">£0.00</span>
+          </div>
+          <button class="w-full btn-primary text-base py-3.5 shadow-lg" onclick="triggerCheckoutFlow()">Checkout Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-3 max-w-sm w-full"></div>
+
+  <!-- JAVASCRIPT SPA ROUTER & LOGIC -->
+  <script>
+    // Categories List matching Real Frontend
+    const CATEGORIES = [
+      { slug: "bouquets", title: "Bespoke Bouquets", image: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=800&auto=format&fit=crop" },
+      { slug: "wedding-flowers", title: "Wedding Flowers", image: "https://images.unsplash.com/photo-1519225495810-7517c296517a?q=80&w=800&auto=format&fit=crop" },
+      { slug: "event-decor", title: "Event Décor", image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=800&auto=format&fit=crop" },
+      { slug: "seasonal", title: "Seasonal Collections", image: "https://images.unsplash.com/photo-1596436889106-be35e843f974?q=80&w=800&auto=format&fit=crop" }
+    ];
+
+    // Products List matching Real Layout Structure
+    const PRODUCTS = [
+      { id: "p1", name: "Midnight Rose Romance", slug: "midnight-rose", basePrice: 45.00, discountPrice: null, categorySlug: "bouquets", categoryName: "Bespoke Bouquets", primaryImageUrl: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=600&auto=format&fit=crop", stockStatus: "IN_STOCK", desc: "Our signature bouquet featuring luxurious deep pink and red roses wrapped in premium soft craft paper. Hand-tied and beautifully finished with silk ribbons.", isFeatured: true },
+      { id: "p2", name: "White Elegance Wedding Arch", slug: "wedding-arch", basePrice: 420.00, discountPrice: 380.00, categorySlug: "wedding-flowers", categoryName: "Wedding Flowers", primaryImageUrl: "https://images.unsplash.com/photo-1519225495810-7517c296517a?q=80&w=600&auto=format&fit=crop", stockStatus: "IN_STOCK", desc: "A breathtaking full wedding and Nikah setup backdrop. Crafted with highly premium silk white roses, white baby's breath, and realistic eucalyptus vines.", isFeatured: true },
+      { id: "p3", name: "Autumn Sun Glow Bouquet", slug: "autumn-sun", basePrice: 38.00, discountPrice: null, categorySlug: "seasonal", categoryName: "Seasonal Collections", primaryImageUrl: "https://images.unsplash.com/photo-1596436889106-be35e843f974?q=80&w=600&auto=format&fit=crop", stockStatus: "LOW_STOCK", desc: "An eye-catching sunset color theme arrangement using golden mustard premium silk roses, coral dahlia, and dried neutral branches.", isFeatured: false },
+      { id: "p4", name: "Nikah Blush Garland Stage", slug: "nikah-stage", basePrice: 550.00, discountPrice: null, categorySlug: "wedding-flowers", categoryName: "Wedding Flowers", primaryImageUrl: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=600&auto=format&fit=crop", stockStatus: "IN_STOCK", desc: "Ultra premium stage layout decoration consisting of heavy pink and blush rose garlands draped over luxurious metallic frames.", isFeatured: true }
+    ];
+
+    // Mock Discounts list
+    const DISCOUNTS = [
+      { code: "WELCOME10", percentage: 10, isActive: true },
+      { code: "SAVE15", percentage: 15, isActive: true }
+    ];
+
+    // Mock Customers list
+    const CUSTOMERS = [
+      { email: "sophia.bennett@example.com", role: "CUSTOMER", isVerified: true },
+      { email: "liam.henderson@example.com", role: "CUSTOMER", isVerified: true },
+      { email: "admin@eperks.co.uk", role: "ADMIN", isVerified: true }
+    ];
+
+    // Mock settings
+    const settings = {
+      whatsapp: "+44 700 000 0000",
+      phone: "+44 700 000 0000",
+      threshold: 500,
+      standardFee: 5,
+      urgentFee: 15
+    };
+
+    // MOCK USER STATE
+    const state = {
+      cart: [],
+      favorites: [],
+      user: { email: 'admin@eperks.co.uk' }, // default signed in for ease of use
+      catalogFilter: 'all',
+      catalogSearch: '',
+      adminOrdersSearch: '',
+      adminOrdersFilter: 'ALL',
+      adminProductsSearch: '',
+      pastOrders: [
+        { ref: "EP-9824", date: "July 04, 2026", total: 85.00, status: "PREPARING", paymentStatus: "PAID", method: "Stripe", customer: "Sophia Bennett", email: "sophia.bennett@example.com", phone: "+44 7123 456781", address: "12 Rose Garden, London, SW1A 1AA", slot: "Morning Slot (9am - 12pm)", notes: "Wrap with extra pink ribbon.", items: [{ name: "Midnight Rose Romance", qty: 1, price: 45.00 }, { name: "Autumn Sun Glow Bouquet", qty: 1, price: 40.00 }] },
+        { ref: "EP-9823", date: "July 03, 2026", total: 120.00, status: "DELIVERED", paymentStatus: "PAID", method: "PayPal", customer: "Liam Henderson", email: "liam.henderson@example.com", phone: "+44 7123 456782", address: "44 Tulip Way, Manchester, M1 1ED", slot: "Afternoon Slot (12pm - 5pm)", notes: "None", items: [{ name: "White Elegance Wedding Arch", qty: 1, price: 120.00 }] },
+        { ref: "EP-9822", date: "July 03, 2026", total: 215.00, status: "OUT_FOR_DELIVERY", paymentStatus: "PAID", method: "Stripe", customer: "Olivia Marshall", email: "olivia.marshall@example.com", phone: "+44 7123 456783", address: "8 Lily Lane, Bristol, BS1 1AB", slot: "Morning Slot (9am - 12pm)", notes: "Leave at door.", items: [{ name: "Nikah Blush Garland Stage", qty: 1, price: 215.00 }] },
+        { ref: "EP-9821", date: "July 02, 2026", total: 75.00, status: "DELIVERED", paymentStatus: "COD_RECEIVED", method: "COD", customer: "Ethan Hunt", email: "ethan.hunt@example.com", phone: "+44 7123 456784", address: "99 Orchid Lane, Birmingham, B1 1AA", slot: "Afternoon Slot (12pm - 5pm)", notes: "Call when outside.", items: [{ name: "Autumn Sun Glow Bouquet", qty: 2, price: 37.50 }] }
+      ]
+    };
+
+    // SPA ROUTER
+    function router() {
+      const hash = window.location.hash || "#/";
+      
+      // HIDE/SHOW PUBLIC LAYOUT VS ADMIN LAYOUT
+      const publicLayout = document.getElementById("public-layout");
+      const adminLayout = document.getElementById("admin-layout");
+
+      if (hash.startsWith("#/admin")) {
+        publicLayout.classList.add("hidden");
+        adminLayout.classList.remove("hidden");
+        routeAdmin(hash);
+      } else {
+        adminLayout.classList.add("hidden");
+        publicLayout.classList.remove("hidden");
+        
+        // Hide all public page containers
+        document.querySelectorAll(".page-container").forEach(el => {
+          el.classList.remove("active");
+        });
+
+        // Update nav link highlight states
+        document.querySelectorAll(".nav-link").forEach(link => {
+          const href = link.getAttribute("href");
+          if (hash === href || (href !== "#/" && hash.startsWith(href))) {
+            link.classList.add("text-primary");
+            link.classList.remove("text-foreground/80");
+          } else {
+            link.classList.remove("text-primary");
+            link.classList.add("text-foreground/80");
+          }
+        });
+
+        // Public Router
+        if (hash === "#/") {
+          document.getElementById("page-home").classList.add("active");
+          renderHomeCategories();
+          renderHomeFeatured();
+        } else if (hash.startsWith("#/shop")) {
+          document.getElementById("page-shop").classList.add("active");
+          const urlParams = new URLSearchParams(hash.split("?")[1] || "");
+          const categoryParam = urlParams.get("category");
+          state.catalogFilter = categoryParam || 'all';
+          renderCatalogFilters();
+          renderCatalogGrid();
+        } else if (hash.startsWith("#/product/")) {
+          const slug = hash.replace("#/product/", "");
+          document.getElementById("page-product-detail").classList.add("active");
+          renderProductDetailPage(slug);
+        } else if (hash === "#/custom-order") {
+          document.getElementById("page-custom-order").classList.add("active");
+        } else if (hash === "#/checkout") {
+          document.getElementById("page-checkout").classList.add("active");
+          renderCheckoutSummary();
+        } else if (hash.startsWith("#/checkout/success")) {
+          document.getElementById("page-success").classList.add("active");
+        } else if (hash === "#/account") {
+          document.getElementById("page-account").classList.add("active");
+          renderAccountDashboard();
+        }
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    // ADMIN SUB-ROUTER
+    function routeAdmin(hash) {
+      // Hide all admin sub-pages
+      document.querySelectorAll(".admin-subpage-container").forEach(el => {
+        el.classList.remove("active");
+      });
+
+      // Update sidebar nav links styling
+      document.querySelectorAll(".admin-nav-link").forEach(link => {
+        const href = link.getAttribute("href");
+        if (hash === href) {
+          link.classList.add("bg-muted", "text-foreground");
+          link.classList.remove("text-muted-foreground");
+        } else {
+          link.classList.remove("bg-muted", "text-foreground");
+          link.classList.add("text-muted-foreground");
+        }
+      });
+
+      const titleEl = document.getElementById("admin-page-title");
+
+      if (hash === "#/admin") {
+        titleEl.innerText = "Dashboard";
+        document.getElementById("admin-subpage-dashboard").classList.add("active");
+        renderAdminDashboard();
+      } else if (hash === "#/admin/orders") {
+        titleEl.innerText = "Manage Orders";
+        document.getElementById("admin-subpage-orders").classList.add("active");
+        renderAdminOrders();
+      } else if (hash === "#/admin/products") {
+        titleEl.innerText = "Products Catalog";
+        document.getElementById("admin-subpage-products").classList.add("active");
+        renderAdminProducts();
+      } else if (hash === "#/admin/categories") {
+        titleEl.innerText = "Categories";
+        document.getElementById("admin-subpage-categories").classList.add("active");
+        renderAdminCategories();
+      } else if (hash === "#/admin/discounts") {
+        titleEl.innerText = "Discount Codes";
+        document.getElementById("admin-subpage-discounts").classList.add("active");
+        renderAdminDiscounts();
+      } else if (hash === "#/admin/customers") {
+        titleEl.innerText = "Registered Customers";
+        document.getElementById("admin-subpage-customers").classList.add("active");
+        renderAdminCustomers();
+      } else if (hash === "#/admin/settings") {
+        titleEl.innerText = "Store Settings";
+        document.getElementById("admin-subpage-settings").classList.add("active");
+        loadAdminSettings();
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      // Init router
+      window.addEventListener("hashchange", router);
+      router();
+
+      // Bind global drawers
+      document.getElementById("cart-btn").addEventListener("click", () => toggleCartDrawer(true));
+      
+      // Load customizer date limits
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const dateEl = document.getElementById("co-date");
+      if (dateEl) dateEl.min = tomorrow.toISOString().split("T")[0];
+
+      // Sync settings visually initially
+      syncPublicSettingsUI();
+    });
+
+    function syncPublicSettingsUI() {
+      // Sync WhatsApp button link
+      const encodedWa = encodeURIComponent("Hi EPERKS, I'd like to check about your flowers!");
+      document.getElementById("floating-whatsapp").href = `https://wa.me/${settings.whatsapp.replace(/\s+/g, '')}?text=${encodedWa}`;
+      
+      // Sync Footer phone & WhatsApp
+      document.getElementById("footer-whatsapp").href = `https://wa.me/${settings.whatsapp.replace(/\s+/g, '')}`;
+      const footerPhone = document.getElementById("footer-phone");
+      footerPhone.href = `tel:${settings.phone}`;
+      footerPhone.innerHTML = `<i class="ph ph-phone text-primary text-base shrink-0"></i> ${settings.phone}`;
+    }
+
+    // ================= RENDER HOME PAGES =================
+    function renderHomeCategories() {
+      const container = document.getElementById("home-categories-grid");
+      container.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const item = document.createElement("a");
+        item.href = `#/shop?category=${cat.slug}`;
+        item.className = "group cursor-pointer block";
+        item.innerHTML = `
+          <div class="relative h-80 rounded-2xl overflow-hidden mb-4 glass-card p-2">
+            <img src="${cat.image}" alt="${cat.title}" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <h3 class="font-heading text-xl font-semibold text-foreground group-hover:text-primary transition-colors text-center">${cat.title}</h3>
+          <div class="flex items-center justify-center gap-2 mt-2 text-primary font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+            <span>Explore Collection</span>
+            <i class="ph ph-arrow-right"></i>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function renderHomeFeatured() {
+      const container = document.getElementById("home-featured-grid");
+      container.innerHTML = "";
+
+      PRODUCTS.filter(p => p.isFeatured).forEach(p => {
+        const isFavorited = state.favorites.includes(p.id);
+        const card = document.createElement("div");
+        card.className = "group glass-card rounded-2xl p-3 sm:p-4 flex flex-col relative cursor-pointer";
+        card.onclick = () => window.location.hash = `#/product/${p.slug}`;
+        card.innerHTML = `
+          <div class="relative aspect-square w-full rounded-xl overflow-hidden bg-muted mb-4">
+            <img src="${p.primaryImageUrl}" alt="${p.name}" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500 ease-out">
+            <button onclick="event.preventDefault(); event.stopPropagation(); toggleFavorite('${p.id}')"
+                    class="absolute top-3 right-3 p-2 bg-background/80 backdrop-blur rounded-full text-muted-foreground hover:text-primary hover:bg-background transition-all duration-200 shadow-sm cursor-pointer z-10">
+              <i class="ph ${isFavorited ? 'ph-heart-fill text-rose-500' : 'ph-heart'} text-lg"></i>
+            </button>
+          </div>
+          <div class="flex-1 flex flex-col">
+            <span class="text-xs text-muted-foreground uppercase tracking-wider mb-1">${p.categoryName}</span>
+            <h3 class="font-heading text-base sm:text-lg font-bold text-foreground mb-1 group-hover:text-primary transition-colors line-clamp-2">${p.name}</h3>
+            <div class="mt-auto pt-2 flex items-center justify-between">
+              <p class="text-primary font-semibold">From £${p.basePrice.toFixed(2)}</p>
+              <button onclick="event.preventDefault(); event.stopPropagation(); addToCart('${p.id}')"
+                      class="h-8 w-8 rounded-full bg-accent text-accent-foreground flex items-center justify-center hover:opacity-90 transition-opacity">
+                <i class="ph ph-shopping-bag text-sm"></i>
+              </button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // ================= RENDER SHOP CATALOG PAGES =================
+    function renderCatalogFilters() {
+      const container = document.getElementById("catalog-category-filters");
+      container.innerHTML = "";
+      
+      const allBtn = document.createElement("button");
+      allBtn.className = `px-5 py-2.5 text-xs uppercase tracking-wider font-semibold rounded-lg cursor-pointer ${state.catalogFilter === 'all' ? 'bg-primary text-white' : 'bg-white border border-border text-foreground hover:bg-muted'}`;
+      allBtn.innerText = "All Products";
+      allBtn.onclick = () => { state.catalogFilter = 'all'; renderCatalogGrid(); renderCatalogFilters(); };
+      container.appendChild(allBtn);
+
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = `px-5 py-2.5 text-xs uppercase tracking-wider font-semibold rounded-lg cursor-pointer ${state.catalogFilter === cat.slug ? 'bg-primary text-white' : 'bg-white border border-border text-foreground hover:bg-muted'}`;
+        btn.innerText = cat.title;
+        btn.onclick = () => { state.catalogFilter = cat.slug; renderCatalogGrid(); renderCatalogFilters(); };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderCatalogGrid() {
+      const container = document.getElementById("catalog-grid");
+      container.innerHTML = "";
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchesCategory = state.catalogFilter === 'all' || p.categorySlug === state.catalogFilter;
+        const matchesSearch = p.name.toLowerCase().includes(state.catalogSearch.toLowerCase());
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full py-16 text-center text-muted-foreground"><p class="text-sm">No products found.</p></div>`;
+        return;
+      }
+
+      filtered.forEach(p => {
+        const isFavorited = state.favorites.includes(p.id);
+        const card = document.createElement("div");
+        card.className = "group glass-card rounded-2xl p-3 sm:p-4 flex flex-col cursor-pointer";
+        card.onclick = () => window.location.hash = `#/product/${p.slug}`;
+        card.innerHTML = `
+          <div class="relative aspect-square w-full rounded-xl overflow-hidden bg-muted mb-4">
+            <img src="${p.primaryImageUrl}" alt="${p.name}" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500 ease-out">
+            <button onclick="event.preventDefault(); event.stopPropagation(); toggleFavorite('${p.id}')"
+                    class="absolute top-3 right-3 p-2 bg-background/80 backdrop-blur rounded-full text-muted-foreground hover:text-primary hover:bg-background transition-all duration-200 shadow-sm cursor-pointer z-10">
+              <i class="ph ${isFavorited ? 'ph-heart-fill text-rose-500' : 'ph-heart'} text-lg"></i>
+            </button>
+          </div>
+          <div class="flex-1 flex flex-col">
+            <span class="text-xs text-muted-foreground uppercase tracking-wider mb-1">${p.categoryName}</span>
+            <h3 class="font-heading text-base sm:text-lg font-bold text-foreground mb-1 group-hover:text-primary transition-colors line-clamp-2">${p.name}</h3>
+            <div class="mt-auto pt-2 flex items-center justify-between">
+              <p class="text-primary font-semibold">From £${p.basePrice.toFixed(2)}</p>
+              <button onclick="event.preventDefault(); event.stopPropagation(); addToCart('${p.id}')"
+                      class="h-8 w-8 rounded-full bg-accent text-accent-foreground flex items-center justify-center hover:opacity-90 transition-opacity">
+                <i class="ph ph-shopping-bag text-sm"></i>
+              </button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function handleCatalogSearch(val) {
+      state.catalogSearch = val;
+      renderCatalogGrid();
+    }
+
+    // ================= RENDER PRODUCT DETAIL PAGE =================
+    function renderProductDetailPage(slug) {
+      const p = PRODUCTS.find(prod => prod.slug === slug);
+      const container = document.getElementById("detail-container");
+      
+      if (!p) {
+        container.innerHTML = `<div class="col-span-full py-16 text-center"><p>Product not found.</p><a href="#/" class="btn-primary mt-4">Return Home</a></div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="md:col-span-6 bg-white p-4 rounded-2xl border border-border">
+          <div class="aspect-square rounded-xl overflow-hidden">
+            <img src="${p.primaryImageUrl}" alt="${p.name}" class="w-full h-full object-cover">
+          </div>
+        </div>
+        <div class="md:col-span-6 space-y-6">
+          <div>
+            <span class="text-sm text-primary uppercase tracking-wider font-semibold">${p.categoryName}</span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-bold text-foreground mt-1">${p.name}</h2>
+            <p class="text-2xl font-bold text-primary mt-3">£${p.basePrice.toFixed(2)}</p>
+          </div>
+          <p class="text-muted-foreground leading-relaxed text-sm sm:text-base">${p.desc}</p>
+          <div class="border-t border-border pt-4 space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider mb-2">Bouquet Size</label>
+              <div class="flex gap-2">
+                <button class="px-4 py-2 border-2 border-primary bg-primary/5 text-primary text-xs font-semibold rounded-lg">Medium</button>
+                <button class="px-4 py-2 border border-border hover:bg-muted text-xs font-semibold rounded-lg">Large (+£35.00)</button>
+              </div>
+            </div>
+            <div class="flex gap-3 pt-2">
+              <button onclick="addToCart('${p.id}')" class="btn-primary flex-1 py-3 text-base shadow-lg">Add to Cart</button>
+              <a href="https://wa.me/${settings.whatsapp.replace(/\s+/g, '')}?text=Hi%20EPERKS,%20I'm%20interested%20in%20inquiring%20about%20the%20${encodeURIComponent(p.name)}" 
+                 target="_blank" rel="noopener noreferrer"
+                 class="px-4 py-3 bg-[#25D366] text-white rounded-lg flex items-center justify-center hover:opacity-90 transition-opacity">
+                <i class="ph ph-whatsapp-logo text-2xl"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ================= STATE CONTROLLERS: CART & FAVORITES =================
+    function toggleFavorite(id) {
+      const idx = state.favorites.indexOf(id);
+      const p = PRODUCTS.find(prod => prod.id === id);
+      if (idx > -1) {
+        state.favorites.splice(idx, 1);
+        showToast(`Removed "${p.name}" from Favorites`, "info");
+      } else {
+        state.favorites.push(id);
+        showToast(`Added "${p.name}" to Favorites`, "success");
+      }
+      router();
+    }
+
+    function addToCart(id) {
+      const existing = state.cart.find(c => c.productId === id);
+      const p = PRODUCTS.find(prod => prod.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ productId: id, qty: 1 });
+      }
+      showToast(`Added "${p.name}" to Cart!`, "success");
+      updateCartUI();
+    }
+
+    function updateCartItemQty(id, delta) {
+      const item = state.cart.find(c => c.productId === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart = state.cart.filter(c => c.productId !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById("cart-count");
+      const emptyEl = document.getElementById("cart-empty");
+      const listEl = document.getElementById("cart-list");
+      const footerEl = document.getElementById("cart-footer");
+      const subtotalEl = document.getElementById("cart-subtotal");
+
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      countEl.innerText = totalItems;
+      if (totalItems > 0) {
+        countEl.classList.remove("scale-0");
+        countEl.classList.add("scale-100");
+        emptyEl.classList.add("hidden");
+        footerEl.classList.remove("hidden");
+      } else {
+        countEl.classList.add("scale-0");
+        countEl.classList.remove("scale-100");
+        emptyEl.classList.remove("hidden");
+        footerEl.classList.add("hidden");
+      }
+
+      listEl.innerHTML = "";
+      let subtotal = 0;
+
+      state.cart.forEach(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.productId);
+        const price = p.discountPrice !== null ? p.discountPrice : p.basePrice;
+        const lineTotal = price * item.qty;
+        subtotal += lineTotal;
+
+        const row = document.createElement("div");
+        row.className = "flex gap-3 items-center border-b border-border pb-3";
+        row.innerHTML = `
+          <img src="${p.primaryImageUrl}" class="w-12 h-12 rounded object-cover">
+          <div class="flex-1 min-w-0">
+            <h4 class="text-sm font-semibold text-foreground truncate">${p.name}</h4>
+            <p class="text-xs text-muted-foreground">£${price.toFixed(2)}</p>
+          </div>
+          <div class="flex items-center border border-border rounded-lg overflow-hidden bg-background">
+            <button onclick="updateCartItemQty('${p.id}', -1)" class="px-2 py-0.5 hover:bg-muted text-primary font-bold cursor-pointer">-</button>
+            <span class="px-2 text-xs font-bold text-foreground">${item.qty}</span>
+            <button onclick="updateCartItemQty('${p.id}', 1)" class="px-2 py-0.5 hover:bg-muted text-primary font-bold cursor-pointer">+</button>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+
+      subtotalEl.innerText = `£${subtotal.toFixed(2)}`;
+    }
+
+    function toggleCartDrawer(open) {
+      const d = document.getElementById("cart-drawer");
+      if (open) {
+        d.classList.remove("hidden");
+      } else {
+        d.classList.add("hidden");
+      }
+    }
+
+    function toggleMobileMenu(open) {
+      const menu = document.getElementById("mobile-menu");
+      if (open) {
+        menu.classList.remove("hidden");
+      } else {
+        menu.classList.add("hidden");
+      }
+    }
+
+    // ================= CHECKOUT FLOW =================
+    function triggerCheckoutFlow() {
+      toggleCartDrawer(false);
+      if (!state.user) {
+        showToast("Access Restricted: Please login to checkout securely.", "info");
+        window.location.hash = "#/account";
+        return;
+      }
+      window.location.hash = "#/checkout";
+    }
+
+    function renderCheckoutSummary() {
+      const listEl = document.getElementById("checkout-items-list");
+      listEl.innerHTML = "";
+      
+      let subtotal = 0;
+      state.cart.forEach(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.productId);
+        const price = p.discountPrice !== null ? p.discountPrice : p.basePrice;
+        const total = price * item.qty;
+        subtotal += total;
+
+        const row = document.createElement("div");
+        row.className = "flex justify-between items-center py-3 text-sm";
+        row.innerHTML = `
+          <div>
+            <p class="font-semibold text-foreground">${p.name} <span class="text-xs text-muted-foreground">x${item.qty}</span></p>
+            <p class="text-xs text-muted-foreground">${p.categoryName}</p>
+          </div>
+          <span class="font-semibold text-foreground">£${total.toFixed(2)}</span>
+        `;
+        listEl.appendChild(row);
+      });
+
+      const delivery = subtotal >= settings.threshold ? 0.00 : settings.standardFee;
+      const totalAmount = subtotal + delivery;
+
+      document.getElementById("chk-subtotal").innerText = `£${subtotal.toFixed(2)}`;
+      document.getElementById("chk-delivery").innerText = delivery === 0 ? "Free" : `£${delivery.toFixed(2)}`;
+      document.getElementById("chk-total").innerText = `£${totalAmount.toFixed(2)}`;
+    }
+
+    function processCheckoutOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById("chk-name").value;
+      const address1 = document.getElementById("chk-addr1").value;
+      const city = document.getElementById("chk-city").value;
+      const postcode = document.getElementById("chk-post").value;
+      const method = document.querySelector('input[name="chkPayment"]:checked').value;
+
+      const ref = "EP-" + Math.floor(10000 + Math.random() * 90000);
+      const subtotal = state.cart.reduce((sum, item) => {
+        const p = PRODUCTS.find(prod => prod.id === item.productId);
+        const price = p.discountPrice !== null ? p.discountPrice : p.basePrice;
+        return sum + (price * item.qty);
+      }, 0);
+      const delivery = subtotal >= settings.threshold ? 0 : settings.standardFee;
+
+      const itemsList = state.cart.map(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.productId);
+        const price = p.discountPrice !== null ? p.discountPrice : p.basePrice;
+        return {
+          name: p.name,
+          qty: item.qty,
+          price: price
+        };
+      });
+
+      state.pastOrders.unshift({
+        ref: ref,
+        date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+        total: subtotal + delivery,
+        status: "CONFIRMED",
+        paymentStatus: method === "COD" ? "COD_PENDING" : "PAID",
+        method: method,
+        customer: name,
+        email: state.user ? state.user.email : "guest@example.com",
+        phone: document.getElementById("chk-phone").value,
+        address: `${address1}, ${city}, ${postcode}`,
+        slot: "Standard Delivery Slot",
+        notes: "None",
+        items: itemsList
+      });
+
+      state.cart = [];
+      updateCartUI();
+
+      document.getElementById("success-ref").innerText = ref;
+      document.getElementById("success-name").innerText = name;
+      document.getElementById("success-addr").innerText = `${address1}, ${city}, ${postcode}`;
+      document.getElementById("success-method").innerText = method;
+
+      showToast("Order secure authorization approved. Processing...", "success");
+      setTimeout(() => {
+        window.location.hash = "#/checkout/success";
+      }, 800);
+    }
+
+    // ================= CUSTOM ORDER WORKFLOW PLANNER =================
+    function handleMockFileChange(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      document.getElementById("upload-filename").innerText = `Selected: ${file.name}`;
+      showToast("Visual inspiration image loaded", "success");
+    }
+
+    function handleCustomOrderSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("co-name").value;
+      const email = document.getElementById("co-email").value;
+      const phone = document.getElementById("co-phone").value;
+      
+      if (!name || !email || !phone) {
+        showToast("Missing required fields", "error");
+        return;
+      }
+
+      const msgBox = document.getElementById("co-form-msg");
+      msgBox.classList.remove("hidden", "bg-red-50", "text-red-700", "border-red-200");
+      msgBox.classList.add("bg-emerald-50", "text-emerald-700", "border-emerald-200");
+      msgBox.innerText = "Your bespoke inquiry has been successfully submitted! Our design team will contact you shortly.";
+      
+      showToast("Bespoke inquiry submitted!", "success");
+
+      document.getElementById("custom-order-form").reset();
+      document.getElementById("upload-filename").innerText = "Click to upload inspiration image";
+    }
+
+    // ================= MOCK USER ACCOUNT ACTIONS =================
+    function handleAccountLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value;
+      state.user = { email: email };
+      showToast("Signed in securely!", "success");
+      renderAccountDashboard();
+
+      if (state.cart.length > 0) {
+        setTimeout(() => {
+          window.location.hash = "#/checkout";
+        }, 600);
+      }
+    }
+
+    function handleLogout() {
+      state.user = null;
+      showToast("Signed out successfully.", "info");
+      renderAccountDashboard();
+    }
+
+    function renderAccountDashboard() {
+      const unauthed = document.getElementById("account-unauthed");
+      const authed = document.getElementById("account-authed");
+
+      if (!state.user) {
+        unauthed.classList.remove("hidden");
+        authed.classList.add("hidden");
+      } else {
+        unauthed.classList.add("hidden");
+        authed.classList.remove("hidden");
+        document.getElementById("user-display-name").innerText = state.user.email.split("@")[0];
+
+        const historyContainer = document.getElementById("order-history-list");
+        historyContainer.innerHTML = "";
+
+        const myOrders = state.pastOrders.filter(o => o.customer === state.user.email.split("@")[0] || o.customer === "John Doe" || o.customer === "Jane Doe");
+        
+        if (myOrders.length === 0) {
+          historyContainer.innerHTML = `<p class="text-xs text-muted-foreground py-4 text-center">No order records found.</p>`;
+          return;
+        }
+
+        myOrders.forEach(ord => {
+          const row = document.createElement("div");
+          row.className = "flex justify-between items-center py-4 text-sm";
+          row.innerHTML = `
+            <div>
+              <p class="font-bold text-foreground">Reference: ${ord.ref}</p>
+              <p class="text-xs text-muted-foreground mt-0.5">Placed on ${ord.date} via ${ord.method}</p>
+            </div>
+            <div class="text-right">
+              <span class="font-bold text-primary">£${ord.total.toFixed(2)}</span>
+              <span class="block text-[10px] mt-1 font-semibold uppercase tracking-wider text-green-600">${ord.status}</span>
+            </div>
+          `;
+          historyContainer.appendChild(row);
+        });
+      }
+    }
+
+    // ================= ================= =================
+    // ================= ADMIN DASHBOARD CORE CONTROLLERS =================
+    // ================= ================= =================
+    function renderAdminDashboard() {
+      // Calculate dashboard metrics dynamically
+      const totalRev = state.pastOrders.reduce((sum, o) => sum + o.total, 0) + 12450.00;
+      document.getElementById("admin-stat-revenue").innerText = `£${totalRev.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      document.getElementById("admin-stat-orders").innerText = state.pastOrders.length + 142;
+      document.getElementById("admin-stat-customers").innerText = CUSTOMERS.length + 86;
+      document.getElementById("admin-stat-products").innerText = PRODUCTS.length;
+
+      // Render recent orders table
+      const listEl = document.getElementById("admin-recent-orders-list");
+      listEl.innerHTML = "";
+      state.pastOrders.slice(0, 5).forEach(o => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-muted/50 transition-colors border-b border-border";
+        tr.innerHTML = `
+          <td class="py-4 px-4 font-mono font-bold text-foreground">${o.ref}</td>
+          <td class="py-4 px-4 text-muted-foreground">${o.customer || 'Guest User'}</td>
+          <td class="py-4 px-4 text-muted-foreground">${o.date}</td>
+          <td class="py-4 px-4">
+            <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+              ${o.status}
+            </span>
+          </td>
+          <td class="py-4 px-4 text-right font-medium text-foreground">£${o.total.toFixed(2)}</td>
+        `;
+        listEl.appendChild(tr);
+      });
+
+      // Render top categories
+      const topCatEl = document.getElementById("admin-top-categories-list");
+      topCatEl.innerHTML = "";
+      const categoriesSummary = [
+        { name: 'Signature Bouquets', sales: 64, revenue: 5440.00 },
+        { name: 'Wedding Flowers', sales: 28, revenue: 3860.00 },
+        { name: 'Event Décor', sales: 12, revenue: 2150.00 }
+      ];
+      categoriesSummary.forEach(c => {
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between";
+        row.innerHTML = `
+          <div class="space-y-1">
+            <p class="text-sm font-semibold text-foreground">${c.name}</p>
+            <p class="text-xs text-muted-foreground">${c.sales} sales</p>
+          </div>
+          <span class="text-sm font-bold text-foreground">£${c.revenue.toFixed(2)}</span>
+        `;
+        topCatEl.appendChild(row);
+      });
+    }
+
+    function getAdminBadgeStyles(status) {
+      switch (status) {
+        case "PAID":
+        case "CONFIRMED":
+        case "DELIVERED":
+        case "COD_RECEIVED":
+          return "bg-emerald-50 text-emerald-700 border border-emerald-200";
+        case "PENDING":
+        case "PREPARING":
+        case "READY_FOR_COLLECTION":
+        case "OUT_FOR_DELIVERY":
+        case "COD_PENDING":
+          return "bg-amber-50 text-amber-700 border border-amber-200";
+        case "CANCELLED":
+        case "FAILED":
+        case "REFUNDED":
+          return "bg-rose-50 text-rose-700 border border-rose-200";
+        default:
+          return "bg-slate-50 text-slate-700 border border-slate-200";
+      }
+    }
+
+    function renderAdminOrders() {
+      // Render status chips first
+      const chipsEl = document.getElementById("admin-orders-status-filters");
+      const statuses = ["ALL", "PENDING", "CONFIRMED", "PREPARING", "READY_FOR_COLLECTION", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"];
+      chipsEl.innerHTML = "";
+      statuses.forEach(s => {
+        const isActive = state.adminOrdersFilter === s;
+        const btn = document.createElement("button");
+        btn.className = `px-3 py-1.5 rounded-lg border text-xs font-semibold tracking-wide transition-all cursor-pointer ${isActive ? 'bg-primary border-primary text-white' : 'bg-background border-border text-muted-foreground hover:bg-muted'}`;
+        btn.innerText = s;
+        btn.onclick = () => filterAdminOrdersByStatus(s);
+        chipsEl.appendChild(btn);
+      });
+
+      const tbody = document.getElementById("admin-orders-table-body");
+      tbody.innerHTML = "";
+
+      // Filter orders list
+      const filtered = state.pastOrders.filter(o => {
+        const matchesStatus = state.adminOrdersFilter === 'ALL' || o.status === state.adminOrdersFilter;
+        const matchesSearch = o.ref.toLowerCase().includes(state.adminOrdersSearch.toLowerCase()) || 
+                              (o.customer && o.customer.toLowerCase().includes(state.adminOrdersSearch.toLowerCase())) ||
+                              (o.email && o.email.toLowerCase().includes(state.adminOrdersSearch.toLowerCase()));
+        return matchesStatus && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colSpan="8" class="p-12 text-center text-muted-foreground text-sm">
+              <i class="ph ph-funnel text-3xl mx-auto block mb-2 opacity-50"></i>
+              No orders found matching the filter criteria.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      filtered.forEach((o) => {
+        // Find index in main state list to link editing
+        const mainIndex = state.pastOrders.findIndex(orig => orig.ref === o.ref);
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-muted/30 transition-colors border-b border-border";
+        tr.innerHTML = `
+          <td class="py-4 px-6 font-mono font-bold text-foreground">${o.ref}</td>
+          <td class="py-4 px-6">
+            <div class="font-semibold text-foreground">${o.customer || 'Guest User'}</div>
+            <div class="text-xs text-muted-foreground">${o.email || 'guest@example.com'}</div>
+          </td>
+          <td class="py-4 px-6 text-muted-foreground">${o.date}</td>
+          <td class="py-4 px-6 text-muted-foreground">${o.slot || 'Standard Slot'}</td>
+          <td class="py-4 px-6">
+            <span class="block font-medium text-foreground text-xs uppercase">${o.method}</span>
+            <span class="inline-block border px-2 py-0.5 rounded text-[10px] font-bold mt-1 ${getAdminBadgeStyles(o.paymentStatus)}">${o.paymentStatus || 'PENDING'}</span>
+          </td>
+          <td class="py-4 px-6">
+            <span class="inline-block border px-2.5 py-0.5 rounded text-[11px] font-bold ${getAdminBadgeStyles(o.status)}">${o.status}</span>
+          </td>
+          <td class="py-4 px-6 text-right font-bold text-foreground">£${o.total.toFixed(2)}</td>
+          <td class="py-4 px-6 text-center">
+            <button onclick="openAdminOrderModal(${mainIndex})" 
+                    class="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary/80 transition-colors cursor-pointer border border-primary/20 bg-primary/5 px-2.5 py-1.5 rounded-lg">
+              <i class="ph ph-eye text-sm"></i> Manage
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function handleAdminOrdersSearch(value) {
+      state.adminOrdersSearch = value;
+      renderAdminOrders();
+    }
+
+    function filterAdminOrdersByStatus(status) {
+      state.adminOrdersFilter = status;
+      renderAdminOrders();
+    }
+
+    // Detailed Order Modal handlers
+    function openAdminOrderModal(index) {
+      const o = state.pastOrders[index];
+      document.getElementById("ao-modal-index").value = index;
+      document.getElementById("ao-modal-title").innerText = `Order ${o.ref}`;
+      document.getElementById("ao-modal-date").innerText = `Placed on ${o.date}`;
+      document.getElementById("ao-modal-cust-name").innerText = o.customer || "Guest User";
+      document.getElementById("ao-modal-cust-email").innerText = o.email || "guest@example.com";
+      
+      const addrEl = document.getElementById("ao-modal-address");
+      addrEl.innerHTML = `
+        <p class="font-medium text-foreground">${o.customer || 'Guest User'}</p>
+        <p class="text-muted-foreground">${o.phone || '-'}</p>
+        <p class="text-muted-foreground">${o.address || 'Store Collection'}</p>
+      `;
+
+      // Render items
+      const itemsContainer = document.getElementById("ao-modal-items");
+      itemsContainer.innerHTML = "";
+      let subtotal = 0;
+      
+      const orderItems = o.items || [{ name: "Midnight Rose Romance", qty: 1, price: o.total - (o.total >= settings.threshold ? 0 : settings.standardFee) }];
+      
+      orderItems.forEach(item => {
+        const itemTotal = item.price * item.qty;
+        subtotal += itemTotal;
+        const row = document.createElement("div");
+        row.className = "flex justify-between items-start gap-4 text-xs border-b border-border pb-2 last:border-0";
+        row.innerHTML = `
+          <div>
+            <p class="font-semibold text-foreground">${item.name}</p>
+            <p class="text-muted-foreground mt-0.5">Qty: ${item.qty} · £${item.price.toFixed(2)} each</p>
+          </div>
+          <span class="font-bold text-foreground">£${itemTotal.toFixed(2)}</span>
+        `;
+        itemsContainer.appendChild(row);
+      });
+
+      const delivery = subtotal >= settings.threshold ? 0 : settings.standardFee;
+      document.getElementById("ao-modal-subtotal").innerText = `£${subtotal.toFixed(2)}`;
+      document.getElementById("ao-modal-delivery").innerText = delivery === 0 ? "Free" : `£${delivery.toFixed(2)}`;
+      document.getElementById("ao-modal-total").innerText = `£${(subtotal + delivery).toFixed(2)}`;
+
+      // Dropdown values
+      document.getElementById("ao-modal-status").value = o.status;
+      document.getElementById("ao-modal-paystatus").value = o.paymentStatus || "PENDING";
+      document.getElementById("ao-modal-note").value = o.adminNote || "";
+
+      document.getElementById("admin-order-modal").classList.remove("hidden");
+    }
+
+    function closeAdminOrderModal() {
+      document.getElementById("admin-order-modal").classList.add("hidden");
+    }
+
+    function saveAdminOrderChanges(e) {
+      e.preventDefault();
+      const index = parseInt(document.getElementById("ao-modal-index").value);
+      const newStatus = document.getElementById("ao-modal-status").value;
+      const newPayStatus = document.getElementById("ao-modal-paystatus").value;
+      const note = document.getElementById("ao-modal-note").value;
+
+      state.pastOrders[index].status = newStatus;
+      state.pastOrders[index].paymentStatus = newPayStatus;
+      state.pastOrders[index].adminNote = note;
+
+      showToast("Order saved successfully", "success");
+      closeAdminOrderModal();
+      renderAdminOrders();
+      renderAdminDashboard();
+    }
+
+    function renderAdminProducts() {
+      const tbody = document.getElementById("admin-products-table-body");
+      tbody.innerHTML = "";
+
+      const filtered = PRODUCTS.filter(p => {
+        return p.name.toLowerCase().includes(state.adminProductsSearch.toLowerCase()) ||
+               p.categoryName.toLowerCase().includes(state.adminProductsSearch.toLowerCase());
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colSpan="7" class="py-10 text-center text-muted-foreground">
+              No products found matching the search.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      filtered.forEach((p) => {
+        // Find true index in database list
+        const mainIndex = PRODUCTS.findIndex(orig => orig.id === p.id);
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-muted/50 border-b border-border";
+        tr.innerHTML = `
+          <td class="py-3 px-4"><img src="${p.primaryImageUrl}" class="w-10 h-10 rounded object-cover"></td>
+          <td class="py-3 px-4 font-bold">
+            <div class="flex flex-col">
+              <span>${p.name}</span>
+              <span class="text-[10px] text-muted-foreground font-normal">/${p.slug}</span>
+            </div>
+          </td>
+          <td class="py-3 px-4 text-muted-foreground text-xs font-semibold">${p.categoryName}</td>
+          <td class="py-3 px-4 font-bold">£${p.basePrice.toFixed(2)}</td>
+          <td class="py-3 px-4">
+            <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${p.stockStatus}</span>
+          </td>
+          <td class="py-3 px-4">
+            <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Active</span>
+          </td>
+          <td class="py-3 px-4 text-center">
+            <div class="flex items-center justify-center gap-2">
+              <a href="#/product/${p.slug}" class="p-1 text-muted-foreground hover:text-foreground" title="View Public Page"><i class="ph ph-eye text-lg"></i></a>
+              <button onclick="editAdminProduct(${mainIndex})" class="p-1 text-muted-foreground hover:text-primary" title="Edit"><i class="ph ph-pencil-simple text-lg"></i></button>
+              <button onclick="deleteAdminProduct(${mainIndex})" class="p-1 text-muted-foreground hover:text-destructive" title="Delete"><i class="ph ph-trash text-lg"></i></button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function handleAdminProductsSearch(value) {
+      state.adminProductsSearch = value;
+      renderAdminProducts();
+    }
+
+    function deleteAdminProduct(index) {
+      if (confirm("Are you sure you want to delete this product?")) {
+        PRODUCTS.splice(index, 1);
+        showToast("Product deleted", "info");
+        renderAdminProducts();
+        renderCatalogGrid();
+      }
+    }
+
+    // Category CRUD
+    function renderAdminCategories() {
+      const tbody = document.getElementById("admin-categories-table-body");
+      tbody.innerHTML = "";
+      CATEGORIES.forEach((c, index) => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-muted/50 border-b border-border";
+        tr.innerHTML = `
+          <td class="py-3 px-4"><img src="${c.image}" class="w-10 h-10 rounded object-cover"></td>
+          <td class="py-3 px-4 font-bold">${c.title}</td>
+          <td class="py-3 px-4 text-xs font-semibold text-muted-foreground">${c.slug}</td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="deleteAdminCategory(${index})" class="text-red-500 hover:underline text-xs font-semibold cursor-pointer">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openAdminCategoryModal() {
+      document.getElementById("admin-category-form").reset();
+      document.getElementById("admin-category-modal").classList.remove("hidden");
+    }
+
+    function closeAdminCategoryModal() {
+      document.getElementById("admin-category-modal").classList.add("hidden");
+    }
+
+    function saveAdminCategory(e) {
+      e.preventDefault();
+      const title = document.getElementById("ac-title").value;
+      const slug = document.getElementById("ac-slug").value;
+      const image = document.getElementById("ac-image").value;
+
+      CATEGORIES.push({ slug, title, image });
+      showToast("Category added", "success");
+      closeAdminCategoryModal();
+      renderAdminCategories();
+      renderCatalogFilters(); // Sync Shop Page filters
+    }
+
+    function deleteAdminCategory(index) {
+      if (confirm("Are you sure you want to delete this category?")) {
+        CATEGORIES.splice(index, 1);
+        showToast("Category deleted", "info");
+        renderAdminCategories();
+        renderCatalogFilters();
+      }
+    }
+
+    // Discounts CRUD
+    function renderAdminDiscounts() {
+      const tbody = document.getElementById("admin-discounts-table-body");
+      tbody.innerHTML = "";
+      DISCOUNTS.forEach((d, index) => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-muted/50 border-b border-border";
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-bold text-primary">${d.code}</td>
+          <td class="py-3 px-4 font-semibold text-foreground">${d.percentage}%</td>
+          <td class="py-3 px-4 text-xs"><span class="px-2 py-0.5 bg-green-50 text-green-700 rounded-full font-bold">Active</span></td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="deleteAdminDiscount(${index})" class="text-red-500 hover:underline text-xs font-semibold cursor-pointer">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openAdminDiscountModal() {
+      document.getElementById("admin-discount-form").reset();
+      document.getElementById("admin-discount-modal").classList.remove("hidden");
+    }
+
+    function closeAdminDiscountModal() {
+      document.getElementById("admin-discount-modal").classList.add("hidden");
+    }
+
+    function saveAdminDiscount(e) {
+      e.preventDefault();
+      const code = document.getElementById("ad-code").value.toUpperCase();
+      const pct = parseInt(document.getElementById("ad-percentage").value);
+
+      DISCOUNTS.push({ code, percentage: pct, isActive: true });
+      showToast("Promo Code created successfully", "success");
+      closeAdminDiscountModal();
+      renderAdminDiscounts();
+    }
+
+    function deleteAdminDiscount(index) {
+      if (confirm("Are you sure you want to delete this discount code?")) {
+        DISCOUNTS.splice(index, 1);
+        showToast("Promo Code deleted", "info");
+        renderAdminDiscounts();
+      }
+    }
+
+    // Customers list
+    function renderAdminCustomers() {
+      const tbody = document.getElementById("admin-customers-table-body");
+      tbody.innerHTML = "";
+      CUSTOMERS.forEach((c, index) => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-muted/50 border-b border-border";
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-semibold">${c.email}</td>
+          <td class="py-3 px-4 text-xs font-semibold text-muted-foreground">${c.role}</td>
+          <td class="py-3 px-4 text-xs"><span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-full font-bold">Verified</span></td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="deleteAdminCustomer(${index})" class="text-red-500 hover:underline text-xs font-semibold cursor-pointer">Block</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function deleteAdminCustomer(index) {
+      if (confirm("Block this customer's account records?")) {
+        CUSTOMERS.splice(index, 1);
+        showToast("Customer blocked", "info");
+        renderAdminCustomers();
+      }
+    }
+
+    // Settings
+    function loadAdminSettings() {
+      document.getElementById("setting-whatsapp").value = settings.whatsapp;
+      document.getElementById("setting-phone").value = settings.phone;
+      document.getElementById("setting-threshold").value = settings.threshold;
+      document.getElementById("setting-standard").value = settings.standardFee;
+      document.getElementById("setting-urgent").value = settings.urgentFee;
+    }
+
+    function saveAdminSettings(e) {
+      e.preventDefault();
+      settings.whatsapp = document.getElementById("setting-whatsapp").value;
+      settings.phone = document.getElementById("setting-phone").value;
+      settings.threshold = parseInt(document.getElementById("setting-threshold").value);
+      settings.standardFee = parseInt(document.getElementById("setting-standard").value);
+      settings.urgentFee = parseInt(document.getElementById("setting-urgent").value);
+
+      showToast("Store settings saved successfully", "success");
+      syncPublicSettingsUI();
+    }
+
+    // TOAST SYSTEM
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "flex items-center gap-3 p-4 bg-background border border-border rounded-2xl shadow-xl transform translate-y-2 opacity-0 transition-all duration-300 text-sm z-50";
+      const iconClass = type === "success" ? "ph-check-circle text-green-500" : "ph-info text-blue-500";
+      toast.innerHTML = `
+        <i class="ph ${iconClass} text-xl flex-shrink-0"></i>
+        <p class="font-medium text-foreground">${message}</p>
+      `;
+      container.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      }, 50);
+
+      setTimeout(() => {
+        toast.classList.add("translate-y-2", "opacity-0");
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
